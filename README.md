@@ -52,6 +52,23 @@ npm run dev
    `SUPABASE_SECRET_KEY`, `ANTHROPIC_API_KEY`, `JOBS_SECRET` und `OPENAI_API_KEY` setzen.
 6. Geplante Jobs verbinden (siehe unten).
 
+## Gemeinsames Supabase-Projekt (mit FormPeak)
+
+Das Live-Supabase-Projekt teilt sich NinAI mit FormPeak (Free-Tarif: höchstens 2 aktive
+Projekte). Vercel bleibt getrennt.
+
+- NinAI liegt in `public`, FormPeak im eigenen Schema `formpeak`. FormPeak spielt seine
+  Migrationen mit einem eigenen Skript ein (FormPeak-README); `npx supabase db push` hier
+  betrifft nur NinAI.
+- Die Konten in `auth.users` sind gemeinsam. Ein Konto gehört zu NinAI, wenn
+  `app_metadata.apps` `"ninaai"` enthält (`scripts/create-user.mjs` setzt das). Nur dann gibt
+  es ein NinAI-Profil, und ohne Profil kommt niemand in die App – ein FormPeak-Konto sieht
+  von NinAI nichts, auch kein Journal und kein Remind me.
+- Ein Konto kann zu beiden Apps gehören (z. B. Benedikt); dann gilt dasselbe Passwort.
+  Löscht es sich in FormPeak, bleibt es für NinAI bestehen.
+- Die Migration `20261207000000_shared_project.sql` trägt bei allen bestehenden NinAI-Konten
+  `apps: ["ninaai"]` nach. Sie muss eingespielt sein, **bevor** FormPeak ins Projekt kommt.
+
 ## Geplante Jobs
 
 `pg_cron` ruft stündlich zwei Routen auf:
