@@ -11,6 +11,9 @@ Spezifikation in `SPEC.md`), „Remind me“ (To-dos, `SPEC-remind-me.md`) „Jo
 - Next.js 16 (App Router, TypeScript, Tailwind v4), gehostet auf Vercel.
   `cacheComponents` ist bewusst **aus**: Jede Seite hängt vom Login ab und wird pro Request gerendert.
 - Supabase: Postgres mit Row Level Security, Auth (E-Mail + Passwort, 2 Konten).
+  Das Projekt wird mit FormPeak geteilt (Schema `formpeak`, README › Gemeinsames Supabase-Projekt):
+  NinAI-Konten haben `app_metadata.apps` mit `"ninaai"`, nur sie bekommen ein Profil. Neue
+  Richtlinien nie mit `using (true)` für alle `authenticated`, sondern `is_ninaai_user()`.
 - Claude API für alle generierten Texte, OpenAI Whisper + TTS für die Sprache (ab Phase 3).
 - Geplante Jobs: Supabase `pg_cron` + `pg_net` ruft geschützte Routen unter `/api/jobs/*` auf
   (Header `Authorization: Bearer $JOBS_SECRET`). Die Job-Logik liegt in TypeScript, nicht in Edge Functions.

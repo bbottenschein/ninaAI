@@ -5,8 +5,9 @@
 //     --email nina@example.com --password '...' --name Nina --role player
 //
 // Braucht NEXT_PUBLIC_SUPABASE_URL und SUPABASE_SECRET_KEY (nur lokal/serverseitig!).
-// Die Rolle wird in app_metadata gesetzt; ein DB-Trigger legt daraus Profil
-// (und für die Spielerin die Streak) an.
+// Rolle und App-Zugehörigkeit (apps: ["ninaai"]) werden in app_metadata gesetzt; ein
+// DB-Trigger legt daraus Profil (und für die Spielerin die Streak) an. Ohne den App-Eintrag
+// gibt es kein Profil: Das Supabase-Projekt wird mit FormPeak geteilt (README).
 import { parseArgs } from "node:util";
 import { createClient } from "@supabase/supabase-js";
 
@@ -43,7 +44,7 @@ const { data, error } = await supabase.auth.admin.createUser({
   password,
   email_confirm: true,
   user_metadata: { name },
-  app_metadata: { role },
+  app_metadata: { role, apps: ["ninaai"] },
 });
 
 if (error) {
